@@ -402,8 +402,13 @@
   const form = $("#contactForm");
   const okMsg = $("#formSuccess"), errMsg = $("#formError"), submitBtn = $("#submitBtn");
 
+  // Anti-spam : le champ « verif » est pré-rempli ; seul un vrai visiteur (JS + saisie + > 4 s sur la page) le vide.
+  // Les robots qui renvoient le formulaire tel quel sont ignorés en silence par le serveur.
+  const debut = Date.now(); let saisi = false;
+  form.addEventListener("input", () => { saisi = true; });
   form.addEventListener("submit", e => {
     e.preventDefault();
+    if (saisi && Date.now() - debut > 4000) form.elements.verif.value = "";
     okMsg.hidden = true; errMsg.hidden = true;
     submitBtn.disabled = true; submitBtn.textContent = "Envoi…";
 

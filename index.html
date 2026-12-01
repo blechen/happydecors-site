@@ -1784,9 +1784,9 @@
       </div>
 
       <div class="contact-form-card">
-        <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="contactForm" action="/merci.html">
+        <form name="contact" method="POST" data-netlify="true" netlify-honeypot="verif" id="contactForm" action="/merci.html">
           <input type="hidden" name="form-name" value="contact" />
-          <p class="hp"><label>Ne pas remplir : <input name="bot-field" /></label></p>
+          <input type="hidden" name="verif" value="robot" />
 
           <div class="field">
             <label for="f-name">Votre nom *</label>
